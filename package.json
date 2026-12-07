@@ -63,7 +63,7 @@
     "jsdom": "^31.0.1",
     "pdf-parse": "^2.4.5",
     "playwright-ng-schematics": "^22.1.4",
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
