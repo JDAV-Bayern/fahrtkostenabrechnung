@@ -76,10 +76,10 @@ importers:
         version: 7.8.2
       survey-angular-ui:
         specifier: ^3.2.3
-        version: 3.2.3(53ab50b3d8228fc98e18614fbe09836c)
+        version: 3.2.3(4d530da019f23926e1484e880a441827)
       survey-core:
-        specifier: ^3.2.3
-        version: 3.2.3
+        specifier: ^3.2.8
+        version: 3.2.8
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3925,8 +3925,8 @@ packages:
       '@angular/forms': '*'
       survey-core: 3.2.3
 
-  survey-core@3.2.3:
-    resolution: {integrity: sha512-9ST5G/Pidoud15ATNsvgl9OauuLN5ukTcw0lgrgmzBd99ntZs+s80KpMm9WSb62A3ZjxFJ7TDRNoNyDkK284PQ==}
+  survey-core@3.2.8:
+    resolution: {integrity: sha512-LmQ8ghwEp3ljbjJOkRTxopUvT5hv04A9bw3pClQGutfdp4KvCOY9ghhC4TYYI/MyWimVB07U2Waru9T1lrYQAQ==}
 
   svg-pathdata@6.0.3:
     resolution: {integrity: sha512-qsjeeq5YjBZ5eMdFuUa4ZosMLxgr5RZ+F+Y1OrDhuOCEInRMA3x74XdBtggJcj9kOeInz0WE+LgCPDkZFlBYJw==}
@@ -7982,15 +7982,15 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  survey-angular-ui@3.2.3(53ab50b3d8228fc98e18614fbe09836c):
+  survey-angular-ui@3.2.3(4d530da019f23926e1484e880a441827):
     dependencies:
       '@angular/cdk': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
       '@angular/forms': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
-      survey-core: 3.2.3
+      survey-core: 3.2.8
       tslib: 2.9.1
 
-  survey-core@3.2.3: {}
+  survey-core@3.2.8: {}
 
   svg-pathdata@6.0.3:
     optional: true
