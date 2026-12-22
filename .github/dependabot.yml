@@ -8,7 +8,13 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
     allow:
       - dependency-type: 'all'
     versioning-strategy: 'increase'
@@ -17,27 +23,42 @@ updates:
       angular:
         patterns:
           - '@angular/*'
+        update-types:
+          - 'minor'
+          - 'patch'
       angular-material:
         patterns:
           - '@angular/cdk'
           - '@angular/material'
           - '@angular/material-*'
+        update-types:
+          - 'minor'
+          - 'patch'
       testing:
         patterns:
           - 'vitest'
           - 'jsdom'
           - '@playwright/*'
           - 'playwright-*'
+        update-types:
+          - 'minor'
+          - 'patch'
       eslint:
         patterns:
           - 'eslint'
           - 'angular-eslint'
           - 'typescript-eslint'
           - 'eslint-*'
+        update-types:
+          - 'minor'
+          - 'patch'
       prettier:
         patterns:
           - 'prettier'
           - 'prettier-*'
+        update-types:
+          - 'minor'
+          - 'patch'
     target-branch: 'main'
     commit-message:
       prefix: 'deps'
@@ -46,7 +67,10 @@ updates:
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'daily'
+      interval: 'weekly'
+      day: 'monday'
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     target-branch: 'main'
     commit-message:
