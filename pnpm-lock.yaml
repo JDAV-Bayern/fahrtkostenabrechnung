@@ -75,8 +75,8 @@ importers:
         specifier: ~7.8.2
         version: 7.8.2
       survey-angular-ui:
-        specifier: ^3.2.3
-        version: 3.2.3(4d530da019f23926e1484e880a441827)
+        specifier: ^3.2.8
+        version: 3.2.8(4d530da019f23926e1484e880a441827)
       survey-core:
         specifier: ^3.2.8
         version: 3.2.8
@@ -3917,13 +3917,13 @@ packages:
     resolution: {integrity: sha512-MpUEN2OodtUzxvKQl72cUF7RQ5EiHsGvSsVG0ia9c5RbWGL2CI4C7EpPS8UTBIplnlzZiNuV56w+FuNxy3ty2Q==}
     engines: {node: '>=10'}
 
-  survey-angular-ui@3.2.3:
-    resolution: {integrity: sha512-7HDdDPXzWZ1ZF9OXJxeoVzM/WUa874s3P3RTRu1SrI6GUT0QyM0PHzDwpDnXH4kI8nT4rgr4BNV/Jn47+yNYCw==}
+  survey-angular-ui@3.2.8:
+    resolution: {integrity: sha512-cyYtbENPO7p0bDkRp6hQkVPRp/hGw2ji68skdhKwZ4F8qOhI1gfC2JIFBPyzqJG5LvvPS88qvBJqneGkxwaESg==}
     peerDependencies:
       '@angular/cdk': '*'
       '@angular/core': '*'
       '@angular/forms': '*'
-      survey-core: 3.2.3
+      survey-core: 3.2.8
 
   survey-core@3.2.8:
     resolution: {integrity: sha512-LmQ8ghwEp3ljbjJOkRTxopUvT5hv04A9bw3pClQGutfdp4KvCOY9ghhC4TYYI/MyWimVB07U2Waru9T1lrYQAQ==}
@@ -7982,7 +7982,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  survey-angular-ui@3.2.3(4d530da019f23926e1484e880a441827):
+  survey-angular-ui@3.2.8(4d530da019f23926e1484e880a441827):
     dependencies:
       '@angular/cdk': 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/forms@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@angular/core': 22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)
