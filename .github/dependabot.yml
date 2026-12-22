@@ -20,42 +20,9 @@ updates:
     versioning-strategy: 'increase'
     open-pull-requests-limit: 5
     groups:
-      angular:
+      minor-and-patch:
         patterns:
-          - '@angular/*'
-        update-types:
-          - 'minor'
-          - 'patch'
-      angular-material:
-        patterns:
-          - '@angular/cdk'
-          - '@angular/material'
-          - '@angular/material-*'
-        update-types:
-          - 'minor'
-          - 'patch'
-      testing:
-        patterns:
-          - 'vitest'
-          - 'jsdom'
-          - '@playwright/*'
-          - 'playwright-*'
-        update-types:
-          - 'minor'
-          - 'patch'
-      eslint:
-        patterns:
-          - 'eslint'
-          - 'angular-eslint'
-          - 'typescript-eslint'
-          - 'eslint-*'
-        update-types:
-          - 'minor'
-          - 'patch'
-      prettier:
-        patterns:
-          - 'prettier'
-          - 'prettier-*'
+          - '*'
         update-types:
           - 'minor'
           - 'patch'
