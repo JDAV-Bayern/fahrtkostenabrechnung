@@ -42,7 +42,7 @@
     "postcss": "^8.5.35",
     "qrcode": "^1.5.4",
     "rxjs": "~7.8.2",
-    "survey-angular-ui": "^3.2.3",
+    "survey-angular-ui": "^3.2.8",
     "survey-core": "^3.2.8",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.9.1",
