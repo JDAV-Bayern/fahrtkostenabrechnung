@@ -9,29 +9,38 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import {
+  MatAutocompleteModule,
+  MatAutocompleteSelectedEvent,
+} from '@angular/material/autocomplete';
 import { Router } from '@angular/router';
 import jsPDF from 'jspdf';
+import { catchError, of } from 'rxjs';
 import {
   FeedbackAccessTokenDTO,
   FeedbackDTO,
   FeedbackService,
 } from 'src/app/feedback/feedback-service';
+import { Course, CourseService } from 'src/app/shared/course-service';
 import { Button } from 'src/app/shared/ui/button';
 import { environment } from 'src/environments/environment';
 import { QrPdfViewComponent } from './qr-pdf-view/qr-pdf-view.component';
 const MIME_TYPE_PDF = 'application/pdf';
 const SORT_COLLATOR = new Intl.Collator('de', { numeric: true });
+/** Upper bound for autocomplete suggestions, keeps the overlay responsive. */
+const MAX_COURSE_SUGGESTIONS = 50;
 
 @Component({
   selector: 'jdav-feedback-admin',
   standalone: true,
-  imports: [Button, CommonModule, FormsModule],
+  imports: [Button, CommonModule, FormsModule, MatAutocompleteModule],
   templateUrl: './feedback-admin.html',
   styleUrl: './feedback-admin.css',
 })
 export class FeedbackAdmin implements OnInit {
   router = inject(Router);
   feedbackService: FeedbackService = inject(FeedbackService);
+  courseService = inject(CourseService);
   appRef: ApplicationRef = inject(ApplicationRef);
   feedbacks = signal<FeedbackDTO[]>([]);
   selectedFeedback = signal<FeedbackDTO | null>(null);
@@ -42,6 +51,44 @@ export class FeedbackAdmin implements OnInit {
   newFeedbackCourseId = '';
   newFeedbackCourseName = '';
   newFeedbackTeamers = '';
+
+  /**
+   * All courses from the API, loaded once when the form opens. Suggestions
+   * are limited to the current and upcoming booking cycles and to courses
+   * without a feedback.
+   */
+  courses = signal<Course[]>([]);
+  coursesLoaded = false;
+  courseQuery = signal<string>('');
+  /** Name filled in from a course, so a manually typed name is never overwritten. */
+  private autoFilledCourseName = '';
+
+  filteredCourses = computed<Course[]>(() => {
+    const terms = this.courseQuery()
+      .trim()
+      .toLocaleLowerCase('de')
+      .split(/\s+/);
+    const currentYear = new Date().getFullYear();
+    // Deleted feedbacks do not count, so a course can get a new one.
+    const coursesWithFeedback = new Set(
+      this.feedbacks()
+        .filter((feedback) => !feedback.is_deleted)
+        .map((feedback) => feedback.course_id.trim().toLocaleLowerCase('de')),
+    );
+    return this.courses()
+      .filter((course) => Number(course.booking_cycle) >= currentYear)
+      .filter(
+        (course) =>
+          !coursesWithFeedback.has(course.code.toLocaleLowerCase('de')),
+      )
+      .filter((course) => {
+        const haystack = `${course.code} ${course.title}`.toLocaleLowerCase(
+          'de',
+        );
+        return terms.every((term) => haystack.includes(term));
+      })
+      .slice(0, MAX_COURSE_SUGGESTIONS);
+  });
 
   showTeamersEditor = signal<boolean>(false);
   editTeamersText = '';
@@ -243,6 +290,70 @@ export class FeedbackAdmin implements OnInit {
     // Reset form fields when toggling
     if (!this.showCreateForm()) {
       this.resetCreateForm();
+    } else {
+      this.loadCourses();
+    }
+  }
+
+  /**
+   * Load the courses for autocompletion. The upstream API ignores the
+   * booking_cycle filter and returns all bookable cycles at once, so a single
+   * request is enough. Failures are ignored: the fields can always be filled
+   * in by hand.
+   */
+  loadCourses(): void {
+    if (this.coursesLoaded) {
+      return;
+    }
+    this.coursesLoaded = true;
+    this.courseService
+      .allCourses()
+      .pipe(catchError(() => of([] as Course[])))
+      .subscribe((courses) => {
+        const unique = new Map(courses.map((course) => [course.id, course]));
+        this.courses.set(
+          // Descending, so the newest courses come first.
+          [...unique.values()].sort((a, b) =>
+            SORT_COLLATOR.compare(b.code, a.code),
+          ),
+        );
+      });
+  }
+
+  onCourseIdChange(value: string): void {
+    this.newFeedbackCourseId = value;
+    this.courseQuery.set(value);
+  }
+
+  onCourseSelected(event: MatAutocompleteSelectedEvent): void {
+    const code = event.option.value as string;
+    this.newFeedbackCourseId = code;
+    this.courseQuery.set(code);
+    const course = this.courses().find((candidate) => candidate.code === code);
+    if (course) {
+      this.fillCourseName(course);
+    }
+  }
+
+  /** Fill the name when a known course number was typed by hand. */
+  onCourseIdBlur(): void {
+    const code = this.newFeedbackCourseId.trim().toLocaleLowerCase('de');
+    const course = this.courses().find(
+      (candidate) => candidate.code.toLocaleLowerCase('de') === code,
+    );
+    if (course) {
+      this.newFeedbackCourseId = course.code;
+      this.fillCourseName(course);
+    }
+  }
+
+  private fillCourseName(course: Course): void {
+    if (
+      !this.newFeedbackCourseName ||
+      this.newFeedbackCourseName === this.autoFilledCourseName
+    ) {
+      this.newFeedbackCourseName = course.title;
+      this.autoFilledCourseName = course.title;
     }
   }
 
@@ -250,6 +361,8 @@ export class FeedbackAdmin implements OnInit {
     this.newFeedbackCourseId = '';
     this.newFeedbackCourseName = '';
     this.newFeedbackTeamers = '';
+    this.courseQuery.set('');
+    this.autoFilledCourseName = '';
     this.error.set(null);
   }
 

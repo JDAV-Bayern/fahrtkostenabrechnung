@@ -28,10 +28,24 @@
           <input
             type="text"
             id="courseId"
-            [(ngModel)]="newFeedbackCourseId"
+            [ngModel]="newFeedbackCourseId"
+            (ngModelChange)="onCourseIdChange($event)"
+            (blur)="onCourseIdBlur()"
+            [matAutocomplete]="courseAutocomplete"
             placeholder="z.B. B123XY"
             class="form-control"
+            autocomplete="off"
           />
+          <mat-autocomplete
+            #courseAutocomplete="matAutocomplete"
+            (optionSelected)="onCourseSelected($event)"
+          >
+            @for (course of filteredCourses(); track course.id) {
+              <mat-option [value]="course.code">
+                <strong>{{ course.code }}</strong> – {{ course.title }}
+              </mat-option>
+            }
+          </mat-autocomplete>
         </div>
 
         <div class="form-group">
