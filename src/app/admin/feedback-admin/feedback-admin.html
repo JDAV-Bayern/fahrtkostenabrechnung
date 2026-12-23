@@ -71,14 +71,44 @@
   <!-- Feedback List -->
   <div class="feedback-section">
     <h3>Verfügbare Feedbacks</h3>
+    <div class="feedback-toolbar">
+      <label class="search-field">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        <input
+          type="search"
+          class="form-control"
+          placeholder="Suche nach Kursnummer, Kurs oder Teamer*in"
+          aria-label="Feedbacks durchsuchen"
+          [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)"
+        />
+      </label>
+    </div>
     <div class="feedback-grid">
       <div class="feedback-grid-header">
-        <div>Kursnummer</div>
+        <button
+          type="button"
+          class="sort-button"
+          [attr.aria-sort]="
+            sortDirection() === 'asc' ? 'ascending' : 'descending'
+          "
+          [title]="
+            sortDirection() === 'asc'
+              ? 'Absteigend sortieren'
+              : 'Aufsteigend sortieren'
+          "
+          (click)="toggleSortDirection()"
+        >
+          Kursnummer
+          <span class="material-symbols-outlined" aria-hidden="true">
+            {{ sortDirection() === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+          </span>
+        </button>
         <div>Kurs</div>
         <div>Teamer*innen</div>
         <div>Antworten</div>
       </div>
-      @for (feedback of feedbacks(); track feedback.id) {
+      @for (feedback of visibleFeedbacks(); track feedback.id) {
         <div class="feedback-grid-group">
           <button
             type="button"
@@ -268,6 +298,14 @@
               </div>
             </div>
           }
+        </div>
+      } @empty {
+        <div class="no-feedbacks">
+          {{
+            searchTerm().trim()
+              ? 'Keine Feedbacks gefunden'
+              : 'Keine Feedbacks vorhanden'
+          }}
         </div>
       }
     </div>

@@ -132,6 +132,43 @@ h4 {
   border-bottom: 0;
 }
 
+.feedback-toolbar {
+  margin-bottom: 12px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-body);
+}
+
+.search-field input {
+  flex: 1;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-button .material-symbols-outlined {
+  font-size: 1.1em;
+}
+
+.no-feedbacks {
+  color: var(--color-body);
+  font-style: italic;
+  padding: 12px 16px;
+}
+
 .feedback-grid-expand {
   background-color: var(--bg-gray);
   padding: 16px;
@@ -222,7 +259,12 @@ h4 {
 }
 
 @media (max-width: 700px) {
+  /* keep only the sort button of the header row */
   .feedback-grid-header {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-grid-header > :not(.sort-button) {
     display: none;
   }
 

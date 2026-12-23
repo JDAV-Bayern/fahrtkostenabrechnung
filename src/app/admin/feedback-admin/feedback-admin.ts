@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   ApplicationRef,
   Component,
+  computed,
   createComponent,
   inject,
   OnInit,
@@ -19,6 +20,7 @@ import { Button } from 'src/app/shared/ui/button';
 import { environment } from 'src/environments/environment';
 import { QrPdfViewComponent } from './qr-pdf-view/qr-pdf-view.component';
 const MIME_TYPE_PDF = 'application/pdf';
+const SORT_COLLATOR = new Intl.Collator('de', { numeric: true });
 
 @Component({
   selector: 'jdav-feedback-admin',
@@ -48,6 +50,29 @@ export class FeedbackAdmin implements OnInit {
   error = signal<string | null>(null);
   showCreateForm = signal<boolean>(false);
 
+  searchTerm = signal<string>('');
+  sortDirection = signal<'asc' | 'desc'>('asc');
+
+  /** Feedbacks after the search, sorted by course id. */
+  visibleFeedbacks = computed<FeedbackDTO[]>(() => {
+    const terms = this.searchTerm().trim().toLocaleLowerCase('de').split(/\s+/);
+    const direction = this.sortDirection() === 'asc' ? 1 : -1;
+    return this.feedbacks()
+      .filter((feedback) => {
+        const haystack = [
+          feedback.course_id,
+          feedback.course_name,
+          ...feedback.teamers,
+        ]
+          .join(' ')
+          .toLocaleLowerCase('de');
+        return terms.every((term) => haystack.includes(term));
+      })
+      .sort(
+        (a, b) => direction * SORT_COLLATOR.compare(a.course_id, b.course_id),
+      );
+  });
+
   ngOnInit(): void {
     this.loadFeedbacks();
   }
@@ -57,10 +82,7 @@ export class FeedbackAdmin implements OnInit {
     this.error.set(null);
     this.feedbackService.listFeedbacks().subscribe({
       next: (feedbacks) => {
-        const sortedFeedbacks = [...feedbacks].sort((a, b) =>
-          a.course_id.localeCompare(b.course_id, 'de'),
-        );
-        this.feedbacks.set(sortedFeedbacks);
+        this.feedbacks.set(feedbacks);
         this.loading.set(false);
       },
       error: (error) => {
@@ -87,6 +109,12 @@ export class FeedbackAdmin implements OnInit {
     this.showTeamersEditor.set(false);
     this.editTeamersText = feedback.teamers.join(', ');
     this.loadTokens(feedback.id);
+  }
+
+  toggleSortDirection(): void {
+    this.sortDirection.update((direction) =>
+      direction === 'asc' ? 'desc' : 'asc',
+    );
   }
 
   loadTokens(feedbackId: string): void {
