@@ -132,6 +132,109 @@ h4 {
   border-bottom: 0;
 }
 
+.feedback-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--bg-gray);
+  margin-block: 1em;
+}
+
+.feedback-section-header h3 {
+  border-bottom: 0;
+  margin-block: 0;
+}
+
+.show-deleted-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-body);
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+.feedback-toolbar {
+  margin-bottom: 12px;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-body);
+}
+
+.search-field input {
+  flex: 1;
+}
+
+.sort-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort-button .material-symbols-outlined {
+  font-size: 1.1em;
+}
+
+.feedback-grid-row.deleted {
+  color: #6b7280;
+}
+
+.feedback-grid-row.deleted .course-name,
+.feedback-grid-row.deleted .teamers {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.deleted-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  font-size: 0.75em;
+  font-weight: bold;
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.deleted-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--color-body);
+}
+
+.delete-feedback {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #d9dde2;
+  color: var(--color-body);
+}
+
+.delete-feedback p {
+  margin: 0 0 10px 0;
+  font-size: 0.95em;
+}
+
+.no-feedbacks {
+  color: var(--color-body);
+  font-style: italic;
+  padding: 12px 16px;
+}
+
 .feedback-grid-expand {
   background-color: var(--bg-gray);
   padding: 16px;
@@ -222,7 +325,12 @@ h4 {
 }
 
 @media (max-width: 700px) {
+  /* keep only the sort button of the header row */
   .feedback-grid-header {
+    grid-template-columns: 1fr;
+  }
+
+  .feedback-grid-header > :not(.sort-button) {
     display: none;
   }
 
