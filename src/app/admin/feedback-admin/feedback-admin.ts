@@ -50,14 +50,20 @@ export class FeedbackAdmin implements OnInit {
   error = signal<string | null>(null);
   showCreateForm = signal<boolean>(false);
 
+  showDeleted = signal<boolean>(false);
   searchTerm = signal<string>('');
   sortDirection = signal<'asc' | 'desc'>('asc');
 
-  /** Feedbacks after the search, sorted by course id. */
+  deletedCount = computed(
+    () => this.feedbacks().filter((feedback) => feedback.is_deleted).length,
+  );
+
+  /** Feedbacks after the deleted filter and search, sorted by course id. */
   visibleFeedbacks = computed<FeedbackDTO[]>(() => {
     const terms = this.searchTerm().trim().toLocaleLowerCase('de').split(/\s+/);
     const direction = this.sortDirection() === 'asc' ? 1 : -1;
     return this.feedbacks()
+      .filter((feedback) => this.showDeleted() || !feedback.is_deleted)
       .filter((feedback) => {
         const haystack = [
           feedback.course_id,
@@ -80,7 +86,7 @@ export class FeedbackAdmin implements OnInit {
   loadFeedbacks(): void {
     this.loading.set(true);
     this.error.set(null);
-    this.feedbackService.listFeedbacks().subscribe({
+    this.feedbackService.listFeedbacks(true).subscribe({
       next: (feedbacks) => {
         this.feedbacks.set(feedbacks);
         this.loading.set(false);
@@ -108,12 +114,65 @@ export class FeedbackAdmin implements OnInit {
     this.newTokenTeamer = '';
     this.showTeamersEditor.set(false);
     this.editTeamersText = feedback.teamers.join(', ');
-    this.loadTokens(feedback.id);
+    this.tokens.set([]);
+    if (!feedback.is_deleted) {
+      this.loadTokens(feedback.id);
+    }
   }
 
   toggleSortDirection(): void {
     this.sortDirection.update((direction) =>
       direction === 'asc' ? 'desc' : 'asc',
+    );
+  }
+
+  deleteFeedback(feedback: FeedbackDTO): void {
+    if (
+      !confirm(
+        `Feedback „${feedback.course_id} – ${feedback.course_name}“ löschen?\n\n` +
+          'Die Links funktionieren danach nicht mehr. Du kannst das Feedback ' +
+          'unter „Gelöschte anzeigen“ wiederherstellen.',
+      )
+    ) {
+      return;
+    }
+    this.loading.set(true);
+    this.error.set(null);
+    this.feedbackService.deleteFeedback(feedback.id).subscribe({
+      next: () => {
+        this.replaceFeedback({ ...feedback, is_deleted: true });
+        this.selectedFeedback.set(null);
+        this.tokens.set([]);
+        this.loading.set(false);
+      },
+      error: (error) => {
+        this.error.set('Fehler beim Löschen des Feedbacks: ' + error.message);
+        this.loading.set(false);
+      },
+    });
+  }
+
+  restoreFeedback(feedback: FeedbackDTO): void {
+    this.loading.set(true);
+    this.error.set(null);
+    this.feedbackService.restoreFeedback(feedback.id).subscribe({
+      next: (restored) => {
+        this.replaceFeedback(restored);
+        this.selectedFeedback.set(null);
+        this.loading.set(false);
+      },
+      error: (error) => {
+        this.error.set(
+          'Fehler beim Wiederherstellen des Feedbacks: ' + error.message,
+        );
+        this.loading.set(false);
+      },
+    });
+  }
+
+  private replaceFeedback(updated: FeedbackDTO): void {
+    this.feedbacks.update((feedbacks) =>
+      feedbacks.map((item) => (item.id === updated.id ? updated : item)),
     );
   }
 
@@ -289,11 +348,7 @@ export class FeedbackAdmin implements OnInit {
       .updateFeedbackTeamers(feedback.id, teamersArray)
       .subscribe({
         next: (updatedFeedback) => {
-          this.feedbacks.update((feedbacks) =>
-            feedbacks.map((item) =>
-              item.id === updatedFeedback.id ? updatedFeedback : item,
-            ),
-          );
+          this.replaceFeedback(updatedFeedback);
           this.selectedFeedback.set(updatedFeedback);
           this.editTeamersText = updatedFeedback.teamers.join(', ');
           this.showTeamersEditor.set(false);

@@ -11,6 +11,7 @@ export interface FeedbackDTO {
   teamers: string[];
   surveyJson: Record<string, unknown>;
   feedback_result_count: number;
+  is_deleted: boolean;
 }
 
 export interface FeedbackCreateDTO {
@@ -86,8 +87,31 @@ export class FeedbackService {
    * Retrieve all feedback entries.
    * @returns List of all feedback entries.
    */
-  listFeedbacks(): Observable<FeedbackDTO[]> {
-    return this.http.get<FeedbackDTO[]>(`${this.baseUrl}/feedback/`);
+  listFeedbacks(includeDeleted = false): Observable<FeedbackDTO[]> {
+    const params = new HttpParams().set('include_deleted', includeDeleted);
+    return this.http.get<FeedbackDTO[]>(`${this.baseUrl}/feedback/`, {
+      params,
+    });
+  }
+
+  /**
+   * Soft delete a feedback entry. Records and tokens are kept, so it can be restored.
+   * @param feedbackId The ID of the feedback to delete.
+   */
+  deleteFeedback(feedbackId: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/feedback/${feedbackId}`);
+  }
+
+  /**
+   * Restore a soft-deleted feedback entry.
+   * @param feedbackId The ID of the feedback to restore.
+   * @returns The restored feedback entry.
+   */
+  restoreFeedback(feedbackId: string): Observable<FeedbackDTO> {
+    return this.http.post<FeedbackDTO>(
+      `${this.baseUrl}/feedback/${feedbackId}/restore`,
+      {},
+    );
   }
 
   /**
